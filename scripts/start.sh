@@ -10,7 +10,7 @@ echo "===================================="
 postfix check
 
 # Ajustar permisos
-postfix set-permissions
+# postfix set-permissions
 
 # Mostrar configuración principal
 postconf -n
