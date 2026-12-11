@@ -10,12 +10,15 @@ RUN yum install -y \
     hostname \
     iproute \
     shadow-utils \
+    procps-ng \ 
     && yum clean all \
     && rm -rf /var/cache/yum
 
 # Crear directorios
 RUN mkdir -p /var/spool/postfix \
-    /var/log/postfix
+             /var/log/postfix \
+             /var/lib/postfix \
+             /var/run/postfix
 
 # Copiar configuración
 COPY config/main.cf /etc/postfix/main.cf
