@@ -1,0 +1,42 @@
+# =====================================
+# POSTFIX SMTP RELAY
+# =====================================
+
+# Identidad
+myhostname = smtp.charapa.local
+mydomain = charapa.local
+myorigin = $mydomain
+
+# Interfaces
+inet_interfaces = all
+inet_protocols = ipv4
+
+# No entregar correo localmente
+mydestination =
+
+# Redes autorizadas
+mynetworks = 127.0.0.0/8, 10.244.0.0/16
+
+# Seguridad
+smtpd_relay_restrictions =
+    permit_mynetworks,
+    reject_unauth_destination
+
+# Relay corporativo
+# Sustituir por el servidor SMTP real.
+relayhost = [smtp.charapa.local]:25
+
+# Cola
+queue_directory = /var/spool/postfix
+maximal_queue_lifetime = 5d
+bounce_queue_lifetime = 5d
+
+# Logging
+maillog_file = /dev/stdout
+
+# Conexiones
+smtpd_timeout = 60s
+smtp_connect_timeout = 30s
+
+# No aceptar correo de dominios locales
+local_recipient_maps =
