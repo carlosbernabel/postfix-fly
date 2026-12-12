@@ -22,6 +22,10 @@ RUN mkdir -p /var/spool/postfix \
 
 # Copiar configuración
 COPY config/main.cf /etc/postfix/main.cf
+COPY config/transport /etc/postfix/transport
+
+# Generar base de datos de transportes
+RUN postmap /etc/postfix/transport
 
 # Copiar script de arranque
 COPY scripts/start.sh /usr/local/bin/start.sh
